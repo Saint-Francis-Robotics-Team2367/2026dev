@@ -116,10 +116,9 @@ class AlignToTag(Command):
         """Field-relative (vx, vy, omega) that moves ``pose`` toward the target."""
         vx = self._x.calculate(pose.x, self._target.x)
         vy = self._y.calculate(pose.y, self._target.y)
-        # Cap the speed along the path, not per axis, so diagonals aren't faster.
-        speed = math.hypot(vx, vy)
-        if speed > AC.MAX_SPEED_MPS:
-            vx, vy = vx * AC.MAX_SPEED_MPS / speed, vy * AC.MAX_SPEED_MPS / speed
+        # Cap the speed so the robot never asks for more than it can do.
+        vx = max(-AC.MAX_SPEED_MPS, min(AC.MAX_SPEED_MPS, vx))
+        vy = max(-AC.MAX_SPEED_MPS, min(AC.MAX_SPEED_MPS, vy))
         omega = self._heading.calculate(
             pose.rotation().radians(), self._target.rotation().radians()
         )

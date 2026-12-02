@@ -17,7 +17,7 @@ def stick_velocities(
     left is -X, so each axis is negated to match the field frame (+x fwd, +y left).
     """
     vx = _scaled(controller.get_left_y()) * DriveConstants.MAX_SPEED_MPS
-    vy = _scaled(controller.get_left_x()) * DriveConstants.MAX_SPEED_MPS
+    vy = -_scaled(controller.get_left_x()) * DriveConstants.MAX_SPEED_MPS
     omega = _scaled(controller.get_right_x()) * DriveConstants.MAX_ANGULAR_SPEED_RPS
     return vx, vy, omega
 

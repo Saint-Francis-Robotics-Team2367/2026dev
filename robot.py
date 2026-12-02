@@ -55,7 +55,7 @@ class MyRobot(commands2.TimedCommandRobot):
         self._auto_command = self.container.get_autonomous_command()
         self._auto_command.schedule()
 
-    def teleop_init(self) -> None:
+    def teleopInit(self) -> None:
         log("[robot] teleop")
         # Stop the autonomous routine so it doesn't fight the teleop drive command.
         if self._auto_command is not None:
