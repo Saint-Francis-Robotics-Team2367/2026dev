@@ -115,6 +115,19 @@ class HardwareIds:
         -0.3271484375,
         -0.299072265625,
     )
+    # PLACEHOLDER: free CAN id past the swerve modules (1-12). Confirm on the robot.
+    INTAKE_MOTOR_CAN = 13
+
+
+class IntakeConstants:
+    """Single-motor intake (commands/intake.py, subsystems/intake.py)."""
+
+    # Voltage at speed = 1.0 (and the default for StartIntake). PLACEHOLDER.
+    RUN_VOLTS = 6.0
+    # Current limits: start conservative until the real motor is known.
+    STATOR_LIMIT_A = 40.0
+    SUPPLY_LIMIT_A = 20.0
+    INVERTED = False
 
 
 class DebugConstants:
