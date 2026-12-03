@@ -115,6 +115,7 @@ class HardwareIds:
         -0.3271484375,
         -0.299072265625,
     )
+    INTAKE_MOTOR_CAN = (13, 14)
 
 
 class DebugConstants:
@@ -174,5 +175,10 @@ class QuestNavConstants:
     ROBOT_TO_QUEST = Transform3d(0.3, 0.0, 0.5, Rotation3d())
 
     # Pose-estimator trust in QuestNav (x m, y m, heading rad); smaller = more trust.
-    # QuestNav's recommended starting point: 2 cm, 2 cm, 5 degrees.
-    STD_DEVS = (0.02, 0.02, math.radians(5))
+    # QuestNav's recommended starting point: 2 c
+
+class IntakeConstants:
+    RUN_VOLTS = 6.0
+    STATOR_LIMIT_A = 40.0
+    SUPPLY_LIMIT_A = 20.0
+    INVERTED = (False, True)
