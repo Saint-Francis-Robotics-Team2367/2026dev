@@ -81,8 +81,8 @@ class Drivetrain(commands2.Subsystem):
     def _module_states(self) -> _ModuleStates:
         return (
             self._modules[0].get_state(),
-            self._modules[2].get_state(),
             self._modules[1].get_state(),
+            self._modules[2].get_state(),
             self._modules[3].get_state(),
         )
 
