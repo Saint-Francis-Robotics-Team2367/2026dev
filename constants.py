@@ -115,19 +115,22 @@ class HardwareIds:
         -0.3271484375,
         -0.299072265625,
     )
-    # PLACEHOLDER: free CAN id past the swerve modules (1-12). Confirm on the robot.
-    INTAKE_MOTOR_CAN = 13
+    # PLACEHOLDER: free CAN ids past the swerve modules (1-12). Confirm on the robot.
+    # Order: left, right (both run the same open-loop voltage command).
+    INTAKE_MOTOR_CAN = (13, 14)
 
 
 class IntakeConstants:
-    """Single-motor intake (commands/intake.py, subsystems/intake.py)."""
+    """Two-motor intake (commands/intake.py, subsystems/intake.py)."""
 
     # Voltage at speed = 1.0 (and the default for StartIntake). PLACEHOLDER.
     RUN_VOLTS = 6.0
-    # Current limits: start conservative until the real motor is known.
+    # Current limits: start conservative until the real motors are known.
     STATOR_LIMIT_A = 40.0
     SUPPLY_LIMIT_A = 20.0
-    INVERTED = False
+    # True = clockwise-positive, per motor (left, right). One side is often flipped
+    # so both rollers pull inward; confirm on the robot.
+    INVERTED = (False, True)
 
 
 class DebugConstants:
