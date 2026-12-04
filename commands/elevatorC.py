@@ -35,7 +35,7 @@ class NextElevatorLevel(Command):
 
     def __init__(self, elevator: Elevator) -> None:
         super().__init__()
-        self._elevator = elevator
+        self._elevator = elevator # Hello
         self.add_requirements(elevator)
 
     def initialize(self) -> None:
