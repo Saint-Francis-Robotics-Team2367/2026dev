@@ -38,7 +38,7 @@ class SetIntakeSpeed(Command):
     def execute(self) -> None:
         self._intake.set_speed(self._speed)
 
-    def end(self) -> None:
+    def end(self, interrupted: bool) -> None:
         self._intake.stop()
 
 

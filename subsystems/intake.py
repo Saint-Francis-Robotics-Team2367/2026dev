@@ -10,12 +10,12 @@ class Intake(commands2.Subsystem):
     def __init__(self) -> None:
         super().__init__()
         bus = CANBus(HardwareIds.CAN_BUS)
-        self._motor1 = hardware.TalonFX(HardwareIds.INTAKE_MOTOR_CAN, bus)
+        self._motor1 = hardware.TalonFX(HardwareIds.INTAKE_MOTOR_CAN[0], bus)
 
         cfg = configs.TalonFXConfiguration()
         cfg.motor_output.inverted = (
             signals.InvertedValue.CLOCKWISE_POSITIVE
-            if IC.INVERTED[0]:
+            if IC.INVERTED[0]
             else signals.InvertedValue.COUNTER_CLOCKWISE_POSITIVE
         )
         cfg.motor_output.neutral_mode = signals.NeutralModeValue.BRAKE
@@ -25,7 +25,7 @@ class Intake(commands2.Subsystem):
         cfg.current_limits.supply_current_limit_enable = True
         self._motor1.configurator.apply(cfg)
 
-        self._motor2 = hardware.TalonFX(HardwareIds.INTAKE_MOTOR_CAN, bus)
+        self._motor2 = hardware.TalonFX(HardwareIds.INTAKE_MOTOR_CAN[1], bus)
 
         cfg = configs.TalonFXConfiguration()
         cfg.motor_output.inverted = (
@@ -46,14 +46,14 @@ class Intake(commands2.Subsystem):
 
     def set_speed(self, speed: float) -> None:
         """Spin at a fraction of ``IntakeConstants.RUN_VOLTS`` (``-1``..``1``)."""
-            self._motor1.set_control(self._voltage.with_output(speed * IC.RUN_VOLTS))
-            self._motor2.set_control(self._voltage.with_output(speed * IC.RUN_VOLTS))
+        self._motor1.set_control(self._voltage.with_output(speed * IC.RUN_VOLTS))
+        self._motor2.set_control(self._voltage.with_output(speed * IC.RUN_VOLTS))
+
     def start(self) -> None:
         """Spin the intake at full ``IntakeConstants.RUN_VOLTS``."""
         self.set_speed(1.0)
 
     def stop(self) -> None:
         """Coast/brake to a stop (neutral output)."""
-            self._motor1.set_control(self._neutral)
-            self._motor2.set_control(self._neutral)
-            
+        self._motor1.set_control(self._neutral)
+        self._motor2.set_control(self._neutral)

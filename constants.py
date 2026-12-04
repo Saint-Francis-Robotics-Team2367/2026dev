@@ -116,6 +116,7 @@ class HardwareIds:
         -0.299072265625,
     )
     INTAKE_MOTOR_CAN = (13, 14)
+    ELEVATOR_MOTOR_CAN= 15
 
 
 class DebugConstants:
@@ -182,3 +183,33 @@ class IntakeConstants:
     STATOR_LIMIT_A = 40.0
     SUPPLY_LIMIT_A = 20.0
     INVERTED = (False, True)
+
+class ElevatorConstants:
+    STATOR_LIMIT_A = 40.0
+    SUPPLY_LIMIT_A = 20.0
+    INVERTED = True
+
+    GEAR_RATIO = 20.0
+
+    ENCODER_OFFEST_ROT = 0.0
+
+    DRUM_DIAMETER_M = 0.05
+    DRUM_CIRCUMFERENCE = math.pi * DRUM_DIAMETER_M
+
+    CASCADE_RATIO = 2.0
+
+    METERS_PER_DRUM_ROT = DRUM_CIRCUMFERENCE * CASCADE_RATIO
+
+    MIN_HEIGHT_M = 0.0
+    MAX_HEIGHT_M = 1.2
+
+    LEVELS_M = (0.0, 0.35, 0.70, 1.05)
+
+    TOLERENCE_M = 0.02
+    MM_CRUISE_ROT_PER_S = 4.0
+    MM__ACCEL_ROT_PER_S2 = 8.0
+
+    KP = 24.0 
+    KD  = 0.0
+    KG = 0.0 
+
