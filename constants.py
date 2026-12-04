@@ -86,6 +86,7 @@ class ModuleConstants:
     DRIVE_SIM_MOI = 0.025
     STEER_SIM_MOI = 0.004
 
+
 class IntakeConstants:
 
     RUN_VOLTS = 6.0
@@ -94,6 +95,50 @@ class IntakeConstants:
     INVERTED = (False, True)
 
 
+class ElevatorConstants:
+    """Cascading elevator: Kraken X60 + drum winch, closed-loop on drum position.
+
+    All values are PLACEHOLDERS -- measure/tune on the real mechanism. Units: meters,
+    seconds, drum rotations. Phoenix gains are volts per *drum* rotation (the Talon
+    applies ``GEAR_RATIO`` via SensorToMechanismRatio).
+    """
+
+    # Open-loop (manual) drive.
+    RUN_VOLTS = 6.0
+    STATOR_LIMIT_A = 60.0
+    SUPPLY_LIMIT_A = 40.0
+    INVERTED = False
+    USE_FOC = False
+
+    # Geometry: drum_rot = (height / CASCADE_RATIO) / (2*pi*DRUM_RADIUS_M).
+    GEAR_RATIO = 9.0  # motor rotations per drum rotation
+    DRUM_RADIUS_M = 0.02
+    CASCADE_RATIO = 3.0  # carriage travel per unit of rope wound on the drum
+
+    # Travel limits and discrete levels. The elevator is assumed to start stowed at
+    # MIN_HEIGHT_M (the Talon position is zeroed there at boot).
+    MIN_HEIGHT_M = 0.0
+    MAX_HEIGHT_M = 1.5
+    LEVEL_HEIGHTS_M = (0.0, 0.5, 1.0, 1.5)
+
+    # "At goal" tolerances.
+    GOAL_TOLERANCE_M = 0.02
+    VELOCITY_TOLERANCE_MPS = 0.02
+
+    # Motion profile (trapezoidal) and control-loop period.
+    MAX_VELOCITY_MPS = 1.0
+    MAX_ACCELERATION_MPS2 = 3.0
+    LOOP_PERIOD_S = 0.02
+
+    # Talon slot 0 (PositionVoltage + velocity feedforward).
+    KP = 40.0
+    KD = 0.0
+    KS = 0.0
+    KV = 0.12 * GEAR_RATIO  # V per drum rotation/s (Kraken ~0.12 V per rotor rps)
+    KG = 0.3  # volts, constant gravity compensation (ELEVATOR_STATIC)
+
+    # Simulation-only inertia reflected to the drum (kg*m^2) for DCMotorSim.
+    SIM_MOI = 0.004
 
 
 class HardwareIds:
@@ -125,6 +170,8 @@ class HardwareIds:
         -0.299072265625,
     )
     INTAKE_MOTOR_CAN = (13, 14)
+    # PLACEHOLDER: confirm against the real wiring (IDs 1-14 are already used).
+    ELEVATOR_MOTOR_CAN = 15
 
 
 class DebugConstants:
