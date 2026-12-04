@@ -1,0 +1,57 @@
+﻿diff --git a/robot.py b/robot.py
+index b3b33e6..d319ba7 100644
+--- a/robot.py
++++ b/robot.py
+@@ -55,7 +55,7 @@ class MyRobot(commands2.TimedCommandRobot):
+         self._auto_command = self.container.get_autonomous_command()
+         self._auto_command.schedule()
+ 
+-    def teleopInit(self) -> None:
++    def teleop_init(self) -> None:
+         log("[robot] teleop")
+         # Stop the autonomous routine so it doesn't fight the teleop drive command.
+         if self._auto_command is not None:
+diff --git a/subsystems/drivetrain.py b/subsystems/drivetrain.py
+index 176cf0d..38987ff 100644
+--- a/subsystems/drivetrain.py
++++ b/subsystems/drivetrain.py
+@@ -79,10 +79,12 @@ class Drivetrain(commands2.Subsystem):
+         )
+ 
+     def _module_states(self) -> _ModuleStates:
++        # Same FL, FR, BL, BR order as the kinematics. A mismatch here makes a pure
++        # spin estimate zero omega, so the heading never moves.
+         return (
+             self._modules[0].get_state(),
+-            self._modules[2].get_state(),
+             self._modules[1].get_state(),
++            self._modules[2].get_state(),
+             self._modules[3].get_state(),
+         )
+ 
+diff --git a/tests/test_swerve.py b/tests/test_swerve.py
+index bbf0624..940d1b2 100644
+--- a/tests/test_swerve.py
++++ b/tests/test_swerve.py
+@@ -54,3 +54,21 @@ def test_odometry_tracks_forward_drive() -> None:
+ 
+     assert pose.x == pytest.approx(1.0, abs=0.05)
+     assert abs(pose.y) < 0.02
++
++
++def test_spin_is_seen_in_module_states(monkeypatch: pytest.MonkeyPatch) -> None:
++    """A pure spin must read back as omega; a module order mismatch reads it as zero."""
++    from subsystems.drivetrain import Drivetrain
++
++    drivetrain = Drivetrain()
++    # Pure CCW spin at 1 rad/s: each wheel moves perpendicular to its position.
++    spin = DriveConstants.KINEMATICS.to_swerve_module_velocities(
++        ChassisVelocities(0.0, 0.0, 1.0)
++    )
++    for module, state in zip(drivetrain._modules, spin):
++        monkeypatch.setattr(module, "get_state", lambda s=state: s)
++
++    measured = DriveConstants.KINEMATICS.to_chassis_velocities(
++        drivetrain._module_states()
++    )
++    assert measured.omega == pytest.approx(1.0, abs=1e-6)

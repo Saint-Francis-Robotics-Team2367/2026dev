@@ -1,0 +1,21 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\DeVoe\2026dev
+configfile: pyproject.toml
+plugins: platformdirs-4.14.9, reraise-2.1.2
+collected 44 items
+
+tests\test_align.py ..........                                           [ 22%]
+tests\test_debug.py ..                                                   [ 27%]
+tests\robot_test.py s                                                    [ 29%]
+tests\test_drive.py .....                                                [ 40%]
+tests\test_questnav.py ............                                      [ 68%]
+tests\test_swerve.py .....                                               [ 79%]
+python.exe : Warning: [phoenix] Library initialization is complete.
+At line:1 char:30
++ ... e\2026dev'; & .\.venv\Scripts\python.exe -m robotpy test 2>&1 | Out-F ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: [phoen...on is complete.:String) [], 
+    RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

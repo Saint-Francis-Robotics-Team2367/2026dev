@@ -1,0 +1,9 @@
+﻿python.exe : All done! \u2728 \U0001f370 \u2728
+At line:1 char:30
++ ... e\2026dev'; & .\.venv\Scripts\python.exe -m black --check commands/dr ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (All done! \u2728 \U0001f370 \u2728:String) [] 
+   , RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+4 files would be left unchanged.

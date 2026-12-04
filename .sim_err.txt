@@ -1,0 +1,65 @@
+17:59:40:884 INFO    : halsim_gui          : WPILib HAL Simulation 2027.0.0a7
+17:59:41:489 INFO    : wpilib              : RobotPy version 2027.0.0a7
+17:59:41:490 INFO    : wpilib              : WPILib version 2027.0.0a7
+17:59:41:491 INFO    : wpilib              : Running with simulated HAL.
+17:59:41:503 INFO    : nt                  : Listening on port 5810
+17:59:41:505 INFO    : nt                  : NT4 server socket error: address already in use
+17:59:41:512 INFO    : nt                  : mDNS announcing as service 'robot' on port 5810
+Warning: [phoenix] Library initialization is complete.
+Warning: [phoenix] Signal Logger Started at "./logs/"
+Warning: [phoenix-diagnostics] Server 2026.70.0 (Sep 18 2026, 00:24:26) first attempt to open server failed at port 1250
+Warning at wpi::Watchdog::Impl::Main: Warning: Watchdog not fed within 0.020000s
+	at <no python frames>
+	at _wpiutil_cp314_win_amd64+0x34A49
+	at _wpiutil_cp314_win_amd64+0x224A6
+	at python314!PyLong_AsLongAndOverflow+0x1A1C
+	at python314!PyObject_Vectorcall+0xCF
+	at python314!PyObject_Vectorcall+0x39
+	at python314!PyEval_EvalFrameDefault+0x1F97
+	at python314!PyEvalFramePushAndInit+0x379
+	at python314!PyObject_Vectorcall+0xCF
+	at python314!PyObject_Vectorcall+0x39
+	at _wpiutil_cp314_win_amd64+0x3B22F
+	at _wpiutil_cp314_win_amd64!PyInit__wpiutil+0x930
+	at wpiutil!wpi::util::GetStackTrace+0x12
+	at wpilibc!wpi::ReportErrorV+0x331
+	at wpilibc!wpi::Watchdog::Impl::Main+0x1AE
+	at wpilibc!std::_Immortalize_memcpy_image<std::_Generic_error_category>+0x21
+	at ucrtbase!wcsrchr+0x150
+	at KERNEL32!BaseThreadInitThunk+0x17
+	at ntdll!RtlUserThreadStart+0x2C
+
+
+Error at wpi::IterativeRobotBase::PrintLoopOverrunMessage: Error: Loop time of 0.020000s overrun
+	at <no python frames>
+	at _wpiutil_cp314_win_amd64+0x34A49
+	at _wpiutil_cp314_win_amd64+0x224A6
+	at python314!PyEval_EvalFrameDefault+0x53EC
+	at python314!PyEvalFramePushAndInit+0x379
+	at python314!PyObject_Vectorcall+0xCF
+	at python314!PyObject_Vectorcall+0x39
+	at _wpiutil_cp314_win_amd64+0x3B22F
+	at _wpiutil_cp314_win_amd64!PyInit__wpiutil+0x930
+	at wpiutil!wpi::util::GetStackTrace+0x12
+	at wpilibc!wpi::ReportErrorV+0x331
+	at wpilibc!wpi::IterativeRobotBase::UtilityPeriodic+0xE4
+	at wpilibc!wpi::Watchdog::Impl::Main+0x1D5
+	at wpilibc!std::_Immortalize_memcpy_image<std::_Generic_error_category>+0x21
+	at ucrtbase!wcsrchr+0x150
+	at KERNEL32!BaseThreadInitThunk+0x17
+	at ntdll!RtlUserThreadStart+0x2C
+
+
+Warning at wpi::Tracer::PrintEpochs: Warning: 	DisabledPeriodic(): 0.000060s
+	RobotPeriodic(): 0.000055s
+	SimulationPeriodic(): 0.062543s
+	TunableRegistry::Update(): 0.000026s
+
+  File "C:\Users\DeVoe\2026dev\.venv\Lib\site-packages\wpilib\_impl\start.py", line 215, in _start
+    self.robot.start_competition()
+
+
+Warning: [phoenix-diagnostics] Server 2026.70.0 (Sep 18 2026, 00:24:26) running on port: 1250
+Warning: [phoenix-diagnostics] Server shutdown cleanly. (dur:0)
+Warning: [phoenix] Library shutdown cleanly
+Warning: [phoenix] Signal Logger Stopped

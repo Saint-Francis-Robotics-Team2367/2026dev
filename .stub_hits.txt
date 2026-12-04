@@ -1,0 +1,4 @@
+﻿def set_right_bumper_button(self, value: bool) -> None:
+def set_right_bumper_button(self, value: bool) -> None:
+def set_right_bumper_button(self, value: bool) -> None:
+class NiDsXboxControllerSim(GenericHIDSim):

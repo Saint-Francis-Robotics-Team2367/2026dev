@@ -1,0 +1,10 @@
+﻿Collecting phoenix6==26.70.0a2
+  Downloading phoenix6-26.70.0a2-cp311-abi3-win_amd64.whl.metadata (1.6 kB)
+Collecting importlib_resources (from phoenix6==26.70.0a2)
+  Downloading importlib_resources-7.1.0-py3-none-any.whl.metadata (4.0 kB)
+Downloading phoenix6-26.70.0a2-cp311-abi3-win_amd64.whl (4.9 MB)
+   ---------------------------------------- 4.9/4.9 MB 8.8 MB/s  0:00:00
+Downloading importlib_resources-7.1.0-py3-none-any.whl (37 kB)
+Installing collected packages: importlib_resources, phoenix6
+
+Successfully installed importlib_resources-7.1.0 phoenix6-26.70.0a2

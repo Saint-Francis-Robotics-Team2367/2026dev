@@ -1,0 +1,16 @@
+HAL Extensions: Attempting to load: halsim_gui
+Simulator GUI Initializing.
+Simulator GUI Initialized!
+HAL Extensions: Successfully loaded extension
+[robot] code started
+[phoenix] CAN bus Connected: sim
+[phoenix] CAN bus Network Up: sim
+[robot] code started
+[robot] disabled
+
+********** Robot program startup complete **********
+[robot] disabled
+[robot] DS attached=False enabled=False mode=RobotMode.UNKNOWN opmode=''
+Default wpi::IterativeRobotBase::DisabledPeriodic() method... Override me!
+[robot] DS attached=False enabled=False mode=RobotMode.UNKNOWN opmode=''
+Default wpi::IterativeRobotBase::SimulationPeriodic() method... Override me!

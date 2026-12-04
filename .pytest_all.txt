@@ -1,0 +1,86 @@
+﻿
+=================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_align.py _____________________
+ImportError while importing test module 'C:\Users\DeVoe\2026dev\tests\test_align.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\AppData\Local\Programs\Python\Python314\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_align.py:15: in <module>
+    import commands.align as align
+commands\align.py:22: in <module>
+    from commands.drive import stick_velocities
+commands\drive.py:8: in <module>
+    from subsystems.drivetrain import Drivetrain
+subsystems\drivetrain.py:25: in <module>
+    from subsystems.swervemodule import SwerveModule
+subsystems\swervemodule.py:24: in <module>
+    from phoenix6 import (
+E   ModuleNotFoundError: No module named 'phoenix6'
+____________________ ERROR collecting tests/test_debug.py _____________________
+ImportError while importing test module 'C:\Users\DeVoe\2026dev\tests\test_debug.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\AppData\Local\Programs\Python\Python314\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_debug.py:12: in <module>
+    import commands.debug as debug
+commands\debug.py:8: in <module>
+    from phoenix6 import BaseStatusSignal, CANBus, controls, hardware, signals
+E   ModuleNotFoundError: No module named 'phoenix6'
+____________________ ERROR collecting tests/test_drive.py _____________________
+ImportError while importing test module 'C:\Users\DeVoe\2026dev\tests\test_drive.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\AppData\Local\Programs\Python\Python314\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_drive.py:12: in <module>
+    import commands.align as align
+commands\align.py:22: in <module>
+    from commands.drive import stick_velocities
+commands\drive.py:8: in <module>
+    from subsystems.drivetrain import Drivetrain
+subsystems\drivetrain.py:25: in <module>
+    from subsystems.swervemodule import SwerveModule
+subsystems\swervemodule.py:24: in <module>
+    from phoenix6 import (
+E   ModuleNotFoundError: No module named 'phoenix6'
+___________________ ERROR collecting tests/test_questnav.py ___________________
+ImportError while importing test module 'C:\Users\DeVoe\2026dev\tests\test_questnav.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\AppData\Local\Programs\Python\Python314\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_questnav.py:17: in <module>
+    import subsystems.questnav_subsystem as questnav_subsystem
+subsystems\questnav_subsystem.py:21: in <module>
+    from subsystems.drivetrain import Drivetrain
+subsystems\drivetrain.py:25: in <module>
+    from subsystems.swervemodule import SwerveModule
+subsystems\swervemodule.py:24: in <module>
+    from phoenix6 import (
+E   ModuleNotFoundError: No module named 'phoenix6'
+_______________ ERROR collecting tests/test_swervemodule_sim.py _______________
+ImportError while importing test module 'C:\Users\DeVoe\2026dev\tests\test_swervemodule_sim.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\AppData\Local\Programs\Python\Python314\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_swervemodule_sim.py:23: in <module>
+    from subsystems.swervemodule import SwerveModule
+subsystems\swervemodule.py:24: in <module>
+    from phoenix6 import (
+E   ModuleNotFoundError: No module named 'phoenix6'
+=========================== short test summary info ===========================
+ERROR tests/test_align.py
+ERROR tests/test_debug.py
+ERROR tests/test_drive.py
+ERROR tests/test_questnav.py
+ERROR tests/test_swervemodule_sim.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!
+5 errors in 1.79s

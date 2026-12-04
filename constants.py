@@ -116,6 +116,17 @@ class HardwareIds:
         -0.299072265625,
     )
 
+    INTAKE_MOTOR_CAN = (13, 14)
+
+class INTAKE_CONSTANTS:
+    """Intake motor speed and CAN ID."""
+    RUN_VOLTS = 6.0
+    SUPPLY_LIMIT_A = 40.0
+    STATOR_LIMIT_A = 20.0
+    INVERTED = (False, True)
+
+    INTAKE_SPEED = 0.5
+    INTAKE_MOTOR_CAN_ID = 13
 
 class DebugConstants:
     """Bring-up spin test (Utility mode in the Driver Station)."""
@@ -176,3 +187,12 @@ class QuestNavConstants:
     # Pose-estimator trust in QuestNav (x m, y m, heading rad); smaller = more trust.
     # QuestNav's recommended starting point: 2 cm, 2 cm, 5 degrees.
     STD_DEVS = (0.02, 0.02, math.radians(5))
+
+
+class intakeConstants:
+    """Intake motor speed and CAN ID."""
+
+    INTAKE_SPEED = 0.5
+    INTAKE_MOTOR_CAN_ID = 13
+
+    
