@@ -115,6 +115,73 @@ class HardwareIds:
         -0.3271484375,
         -0.299072265625,
     )
+    # PLACEHOLDER: free CAN ids past the swerve modules (1-12). Confirm on the robot.
+    # Order: left, right (both run the same open-loop voltage command).
+    INTAKE_MOTOR_CAN = (13, 14)
+    # PLACEHOLDER: free CAN ids past the intake. Confirm on the robot.
+    ELEVATOR_MOTOR_CAN = 15
+    # Through-bore CANcoder on the elevator drum / output shaft.
+    ELEVATOR_ENCODER_CAN = 16
+
+
+class IntakeConstants:
+    """Two-motor intake (commands/intake.py, subsystems/intake.py)."""
+
+    # Voltage at speed = 1.0 (and the default for StartIntake). PLACEHOLDER.
+    RUN_VOLTS = 6.0
+    # Current limits: start conservative until the real motors are known.
+    STATOR_LIMIT_A = 40.0
+    SUPPLY_LIMIT_A = 20.0
+    # True = clockwise-positive, per motor (left, right). One side is often flipped
+    # so both rollers pull inward; confirm on the robot.
+    INVERTED = (False, True)
+
+
+class ElevatorConstants:
+    """Single-motor cascading elevator with through-bore CANcoder feedback.
+
+    Mechanism unit = drum rotations from the remote CANcoder. Carriage height is
+    drum travel times ``CASCADE_RATIO`` (2-stage cascade → carriage moves 2× stage).
+    Preset ``LEVELS_M`` are the automatic scoring/stow heights (meters).
+    """
+
+    STATOR_LIMIT_A = 40.0
+    SUPPLY_LIMIT_A = 20.0
+    INVERTED = False
+    # Field-oriented control needs Phoenix Pro; leave off unless licensed.
+    USE_FOC = False
+
+    # Motor rotations per through-bore (drum) rotation. PLACEHOLDER.
+    GEAR_RATIO = 20.0
+    # CANcoder magnet offset (rotations) so bottom hard-stop reads ~0. PLACEHOLDER.
+    ENCODER_OFFSET_ROT = 0.0
+
+    # Sprocket / drum that winds the cascade string. PLACEHOLDER.
+    DRUM_DIAMETER_M = 0.05
+    DRUM_CIRCUMFERENCE_M = math.pi * DRUM_DIAMETER_M
+    # 2.0 = two-stage cascade (carriage rises 2× first-stage rise).
+    CASCADE_RATIO = 2.0
+    # Carriage meters per drum rotation.
+    METERS_PER_DRUM_ROT = DRUM_CIRCUMFERENCE_M * CASCADE_RATIO
+
+    # Soft-limit travel in carriage meters.
+    MIN_HEIGHT_M = 0.0
+    MAX_HEIGHT_M = 1.2  # PLACEHOLDER
+
+    # Automatic levels (carriage meters). Index 0 = stow/bottom; raise index to go up.
+    # PLACEHOLDER heights — measure on the real robot.
+    LEVELS_M = (0.0, 0.35, 0.70, 1.05)
+
+    # How close (m) counts as "at the goal height".
+    TOLERANCE_M = 0.02
+
+    # Motion Magic (mechanism = drum rotations / s and / s^2). PLACEHOLDERS.
+    MM_CRUISE_ROT_PER_S = 4.0
+    MM_ACCEL_ROT_PER_S2 = 8.0
+    # Slot0: volts per drum-rotation error / gravity. PLACEHOLDERS — tune on robot.
+    KP = 24.0
+    KD = 0.0
+    KG = 0.0  # gravity feedforward (volts); increase if the cascade sags
 
 
 class DebugConstants:
