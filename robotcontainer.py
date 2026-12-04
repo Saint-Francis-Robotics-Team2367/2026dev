@@ -13,7 +13,7 @@ from commands.drive import DriveByController
 from constants import OIConstants
 from subsystems.drivetrain import Drivetrain
 from subsystems.questnav_subsystem import QuestNavSubsystem
-
+from commands.intake import SetIntakeSpeed, StartIntake, StopIntake
 
 class RobotContainer:
     """Declarative container for subsystems and operator controls."""
@@ -23,6 +23,7 @@ class RobotContainer:
         # Registered after the drivetrain, so each loop odometry updates first and
         # QuestNav frames are fused into the fresh estimate.
         self.questnav = QuestNavSubsystem(self.drivetrain)
+        self.intake = Intake()
         self.driver_controller = CommandNiDsXboxController(
             OIConstants.DRIVER_CONTROLLER_PORT
         )
@@ -33,6 +34,8 @@ class RobotContainer:
         )
         self.configure_bindings()
 
+        
+
     def configure_bindings(self) -> None:
         """Bind operator controls to commands."""
         # Hold A: drive to 1 m in front of the target AprilTag and hold there.
@@ -41,6 +44,12 @@ class RobotContainer:
             self.drivetrain, self.questnav, self.driver_controller
         )
         self.driver_controller.a().while_true(self.align_command)
+
+        self.driver_controller.right_bumper().while_true(StartIntake(self.intake))
+        self.driver_controller.left_bumper().while_true(
+            SetIntakeSpeed(self.intake, -1.0)
+        )
+
 
     def get_autonomous_command(self) -> commands2.Command:
         """The routine that runs in Autonomous (scheduled by robot.py)."""

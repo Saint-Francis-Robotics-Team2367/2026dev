@@ -86,6 +86,15 @@ class ModuleConstants:
     DRIVE_SIM_MOI = 0.025
     STEER_SIM_MOI = 0.004
 
+class IntakeConstants:
+
+    RUN_VOLTS = 6.0
+    STATOR_LIMIT_A = 40.0
+    SUPPLY_LIMIT_A = 20.0
+    INVERTED = (False, True)
+
+
+
 
 class HardwareIds:
     """CAN wiring in one place. Order everywhere: FL, FR, BL, BR.
@@ -115,6 +124,7 @@ class HardwareIds:
         -0.3271484375,
         -0.299072265625,
     )
+    INTAKE_MOTOR_CAN = (13, 14)
 
 
 class DebugConstants:
