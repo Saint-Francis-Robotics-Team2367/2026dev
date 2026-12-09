@@ -108,6 +108,10 @@ class Drivetrain(commands2.Subsystem):
         for module, state in zip(self._modules, states):
             module.set_desired_state(state)
 
+    def missing_devices(self) -> list[str]:
+        """CAN devices that aren't answering. Refreshes a signal per device: call rarely."""
+        return [name for m in self._modules for name in m.missing_devices()]
+
     def get_pose(self) -> Pose2d:
         return self._estimator.get_estimated_position()
 

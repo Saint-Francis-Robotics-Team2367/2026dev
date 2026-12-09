@@ -8,8 +8,8 @@ convergence in ``robotpy sim`` by holding A.
 import math
 
 import commands2
+from wpilib.simulation import DriverStationSim
 import pytest
-from wpilib.simulation import DriverStationSim, NiDsXboxControllerSim
 from wpimath import Pose2d, Rotation2d
 
 import commands.align as align
@@ -165,28 +165,54 @@ def test_target_marker_shown_then_cleared_and_robot_stopped() -> None:
 # --- Binding ----------------------------------------------------------------
 
 
-def test_holding_a_schedules_align_and_release_cancels() -> None:
+def test_holding_phone_button_1_schedules_align_and_release_cancels() -> None:
+    import time
+
+    import ntcore
+
     from robotcontainer import RobotContainer
 
     scheduler = commands2.CommandScheduler.get_instance()
     container = RobotContainer()
-    pad = NiDsXboxControllerSim(OIConstants.DRIVER_CONTROLLER_PORT)
+    inst = ntcore.NetworkTableInstance.get_default()
+    pubs = {
+        "axes": inst.get_double_array_topic("/Fether/axes").publish(),
+        "buttons": inst.get_boolean_array_topic("/Fether/buttons").publish(),
+        "heartbeat": inst.get_integer_topic("/Fether/heartbeat").publish(),
+        "mode": inst.get_string_topic("/Fether/mode").publish(),
+        "enabled": inst.get_boolean_topic("/Fether/enabled").publish(),
+    }
+    beat = 0
+
+    def phone(a_pressed: bool) -> bool:
+        """Send frames until the robot sees button 1 as expected (or give up)."""
+        nonlocal beat
+        for _ in range(200):
+            beat += 1
+            pubs["axes"].set([0.0, 0.0, 0.0, 0.0])
+            pubs["buttons"].set([a_pressed] + [False] * 11)
+            pubs["mode"].set("teleop")
+            pubs["enabled"].set(True)
+            pubs["heartbeat"].set(beat)
+            time.sleep(0.005)
+            if container.driver_controller.get_raw_button(1) == a_pressed:
+                return True
+        return False
+
     try:
         DriverStationSim.set_enabled(True)
-        pad.set_a_button(True)
-        pad.notify_new_data()
         DriverStationSim.notify_new_data()
+        assert phone(True)
         scheduler.run()
         assert scheduler.is_scheduled(container.align_command)
 
-        pad.set_a_button(False)
-        pad.notify_new_data()
-        DriverStationSim.notify_new_data()
+        assert phone(False)
         scheduler.run()
         assert not scheduler.is_scheduled(container.align_command)
     finally:
         DriverStationSim.set_enabled(False)
         DriverStationSim.notify_new_data()
+        container.driver_controller.close()
         scheduler.cancel_all()
         scheduler.unregister_all_subsystems()
         scheduler.get_active_button_loop().clear()

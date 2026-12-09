@@ -38,9 +38,11 @@ class DriveConstants:
     )
 
     # Max attainable module wheel speed; used to desaturate wheel velocities.
-    MAX_SPEED_MPS = 4.5
+    # TEMPORARY first-drive limit; was 4.5. Raise once directions are verified.
+    MAX_SPEED_MPS = 1.0
     # Max chassis rotation rate (one full rotation per second).
-    MAX_ANGULAR_SPEED_RPS = 2 * math.pi
+    # TEMPORARY first-drive limit; was 2 * math.pi.
+    MAX_ANGULAR_SPEED_RPS = math.pi / 2
 
 
 class ModuleConstants:

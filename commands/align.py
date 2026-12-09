@@ -15,11 +15,10 @@ import math
 import robotpy_fields
 import telemetry
 from commands2 import Command
-from commands2.button import CommandNiDsXboxController
 from robotpy_fields import FieldId
 from wpimath import PIDController, Pose2d, Rotation2d, Transform2d
 
-from commands.drive import stick_velocities
+from commands.drive import DriverController, stick_velocities
 from constants import AlignConstants as AC
 from dslog import log
 from subsystems.drivetrain import Drivetrain
@@ -55,7 +54,7 @@ class AlignToTag(Command):
         self,
         drivetrain: Drivetrain,
         questnav: QuestNavSubsystem,
-        controller: CommandNiDsXboxController,
+        controller: DriverController,
         tag_id: int = AC.TARGET_TAG_ID,
     ) -> None:
         super().__init__()
