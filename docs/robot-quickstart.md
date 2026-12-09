@@ -13,26 +13,21 @@ rm -rf logs         # local sim .hoot logs would be uploaded otherwise
 robotpy deploy      # uploads the code and restarts the robot program
 ```
 
-## 2. Switch CAN to classic (robot, after every boot)
+## 2. CAN is classic at boot (one-time setup, already done on this robot)
 
-The image brings `can_s0` up as CAN FD, which goes bus-off and bounces. Switch it to classic
-1 Mbps. It does not survive a reboot.
+The image configures each CAN bus at boot from `/etc/can_bus_mode`, and defaults the Waveshare HAT's
+`can_s0` to CAN FD, which goes bus-off here. This robot has `can_s0=classic 1000000` in that file, so
+`can_s0` comes up classic 1 Mbps before the robot code starts, and `limelight_canbuswatchdog` (which
+bounced the interface) is disabled. On a fresh image, set it up once:
 
-1. Upload `scripts/can_classic.sh` (SFTP: **Upload Folder** on `scripts/`; it lands in
-   `/home/systemcore/guillaume/robot/scripts/`, the `remotePath` in `.vscode/sftp.json`).
-2. Run it on the robot:
-   ```bash
-   ssh robot
-   bash /home/systemcore/guillaume/robot/scripts/can_classic.sh   # stops watchdog, can_s0 -> classic
-   ```
-   The last line should be `OK: can_s0 is classic CAN, 1 Mbps`.
-3. Restart the robot code so it picks up the bus:
-   ```bash
-   sudo systemctl restart robot.service
-   ```
+```bash
+ssh robot 'echo "can_s0=classic 1000000" | sudo tee /etc/can_bus_mode && sudo systemctl disable --now limelight_canbuswatchdog.service && sudo reboot'
+```
 
-If the Driver Station shows "firmware version could not be retrieved", run
-`ip -details link show can_s0`. `<FD,...> state BUS-OFF` means this step wasn't done.
+Check after boot: `ip -details link show can_s0` shows no `<FD` and `state ERROR-ACTIVE`, bitrate
+1000000. `scripts/can_classic.sh` still switches a running robot by hand (until the next boot) if the
+file is missing. To undo: delete the file, `sudo systemctl enable limelight_canbuswatchdog.service`,
+reboot.
 
 ## 3. Robot dashboard and logs (laptop)
 
@@ -73,6 +68,6 @@ official Driver Station first; the robot listens to one at a time. In the app, s
 robot's address on the same network. The sticks read zero unless the phone is connected, enabled and
 heard from in the last 250 ms, and the robot disables itself 125 ms after the phone's control packets
 stop. Hold phone button 1 (A) to align to the target tag. If it won't drive, the phone's Log tab shows
-one `[drive]` line saying why. CAN must be switched to classic after every boot (step 2). Drive speed
+one `[drive]` line saying why. Drive speed
 is capped at 1 m/s and a quarter turn per second (`DriveConstants`) until module directions are
 checked on the floor.
