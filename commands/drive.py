@@ -5,15 +5,11 @@ from commands2.button import CommandNiDsXboxController
 from wpimath import apply_deadband
 
 from constants import DriveConstants, OIConstants
-from fether import CommandFetherController
 from subsystems.drivetrain import Drivetrain
-
-# Anything with get_left_x/get_left_y/get_right_x: the phone, or a wired Xbox pad.
-DriverController = CommandFetherController | CommandNiDsXboxController
 
 
 def stick_velocities(
-    controller: DriverController,
+    controller: CommandNiDsXboxController,
 ) -> tuple[float, float, float]:
     """Field-relative (vx m/s, vy m/s, omega rad/s) from the driver's sticks.
 
@@ -34,7 +30,9 @@ def _scaled(raw: float) -> float:
 class DriveByController(Command):
     """Continuously drives the chassis from the driver's joysticks."""
 
-    def __init__(self, drivetrain: Drivetrain, controller: DriverController) -> None:
+    def __init__(
+        self, drivetrain: Drivetrain, controller: CommandNiDsXboxController
+    ) -> None:
         super().__init__()
         self._drivetrain = drivetrain
         self._controller = controller

@@ -62,12 +62,8 @@ deployed.
    shows `[spin] (n/8) ...` lines, then an `OK`/`FAIL` line per motor.
 5. **Disable** when done. Leave Utility and re-enter it to rerun.
 
-Teleop drives from the **Fether** iPhone app, which also replaces the Driver Station: with
-**Act as Driver Station** on (the default), Enable on the phone enables the robot in Teleop. Close the
-official Driver Station first; the robot listens to one at a time. In the app, set a Custom host to the
-robot's address on the same network. The sticks read zero unless the phone is connected, enabled and
-heard from in the last 250 ms, and the robot disables itself 125 ms after the phone's control packets
-stop. Hold phone button 1 (A) to align to the target tag. If it won't drive, the phone's Log tab shows
-one `[drive]` line saying why. Drive speed
-is capped at 1 m/s and a quarter turn per second (`DriveConstants`) until module directions are
-checked on the floor.
+Teleop drives from an Xbox controller on Driver Station port 0; hold A to align to the target tag.
+The robot code has no Fether-specific code: the Fether iPhone app, acting as the Driver Station, will
+feed the same port 0 (Driver Station joystick data is not implemented in the app yet). If it won't
+drive, the log shows one `[drive]` line saying why. Drive speed is capped at 1 m/s and a quarter turn
+per second (`DriveConstants`) until module directions are checked on the floor.

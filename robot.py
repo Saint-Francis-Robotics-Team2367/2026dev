@@ -51,35 +51,23 @@ class MyRobot(commands2.TimedCommandRobot):
                 f"mode={mode} opmode={opmode!r}"
             )
             log(line)
-            self.container.driver_controller.log_info(line)
 
         if self._blocker_check.advance_if_elapsed(1.0):
             self._report_drive_blocker()
 
     def _report_drive_blocker(self) -> None:
-        """Say, on the phone's Log tab and the console, why teleop can't drive.
+        """Say on the console why teleop can't drive. Logged on change.
 
-        Phoenix only drives while a Driver Station has enabled the robot. That is
-        the Fether app itself with "Act as Driver Station" on (the default), or the
-        official Driver Station. The phone also gates the sticks. Logged on change.
+        Phoenix only drives while a Driver Station has enabled the robot: the
+        official Driver Station, or the Fether iPhone app acting as one.
         """
-        phone = self.container.driver_controller
         missing = self.container.drivetrain.missing_devices()
         if not wpilib.DriverStationBackend.is_ds_attached():
-            blocker = (
-                "no Driver Station: turn on Act as Driver Station in Fether, "
-                "or connect the official one"
-            )
+            blocker = "no Driver Station: connect the official one, or Fether"
         elif not wpilib.DriverStationBackend.is_enabled():
-            blocker = "robot disabled: Enable on the phone (or the Driver Station)"
+            blocker = "robot disabled: Enable on the Driver Station"
         elif wpilib.DriverStationBackend.get_robot_mode() != hal.RobotMode.TELEOPERATED:
-            blocker = (
-                "not in Teleop: pick Teleop on the phone (sticks only drive in Teleop)"
-            )
-        elif not phone.is_connected():
-            blocker = "phone not connected (or silent for 250 ms)"
-        elif not phone.is_enabled():
-            blocker = "phone disabled: enable it on the phone"
+            blocker = "not in Teleop: pick Teleop (sticks only drive in Teleop)"
         elif missing:
             blocker = (
                 f"{len(missing)} CAN device(s) not answering: {', '.join(missing)}. "
@@ -91,10 +79,6 @@ class MyRobot(commands2.TimedCommandRobot):
             self._last_blocker = blocker
             text = f"[drive] {blocker}" if blocker else "[drive] ready: sticks drive"
             log(text)
-            if blocker:
-                phone.log_warn(text)
-            else:
-                phone.log_info(text)
 
     def driver_station_connected(self) -> None:
         log("[robot] driver station connected")

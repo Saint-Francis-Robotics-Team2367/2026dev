@@ -1,4 +1,4 @@
-"""robot.py says why teleop can't drive, on the phone's log and the console."""
+"""robot.py says why teleop can't drive, on the console."""
 
 import commands2
 import hal
@@ -25,11 +25,10 @@ def test_reports_each_missing_enable_in_order() -> None:
         assert "not in Teleop" in (_blocker(robot) or "")
 
         DriverStationSim.set_robot_mode(hal.RobotMode.TELEOPERATED)
-        assert "phone not connected" in (_blocker(robot) or "")
+        assert "not in Teleop" not in (_blocker(robot) or "")
     finally:
         DriverStationSim.set_enabled(False)
         DriverStationSim.notify_new_data()
-        robot.container.driver_controller.close()
         scheduler = commands2.CommandScheduler.get_instance()
         scheduler.cancel_all()
         scheduler.unregister_all_subsystems()
