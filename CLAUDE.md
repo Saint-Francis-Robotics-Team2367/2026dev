@@ -25,7 +25,7 @@ Python **3.14** in a repo-root `.venv`. In this shell, prefer calling the venv i
 - **Run one test:** `& .\.venv\Scripts\python.exe -m pytest tests/test_swerve.py::<name> -q` — the
   `test_swerve.py` and `test_swervemodule_sim.py` work under plain pytest. `tests/robot_test.py` needs `robotpy test`.
 - **Type check:** `pyright` (config in `pyproject.toml`, `standard` mode). **Format:** `black .` /
-  `black --check .`. Both are required PR checks (`.github/workflows/lint.yml`).
+  `black --check .`. Both run in CI with `robotpy test` (`.github/workflows/ci.yml`).
 - **Verify a nontrivial change with all three:** `robotpy test` + `pyright` + `black --check .`.
 - Dependencies live in `pyproject.toml` `[tool.robotpy]`; `robotpy sync` refreshes the cached
   robot-side wheels.

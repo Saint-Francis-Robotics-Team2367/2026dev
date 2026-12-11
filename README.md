@@ -103,12 +103,12 @@ sim) show the same telemetry. How the sim moves the robot is described in
 ## Tests & lint
 
 ```powershell
-robotpy test        # WPILib full-boot smoke tests + swerve math/odometry tests (8 total)
+robotpy test        # WPILib full-boot smoke tests + swerve math/odometry tests
 black --check .     # formatting (WPILib/RobotPy standard)
 pyright             # static type checking (standard mode)
 ```
 
-`black` and `pyright` run as required PR checks (`.github/workflows/lint.yml`). Details and the
+`black` and `pyright` run as required PR checks (`.github/workflows/ci.yml`, with `robotpy test`). Details and the
 VS Code setup are in [docs/development.md](docs/development.md).
 
 ## Project layout
