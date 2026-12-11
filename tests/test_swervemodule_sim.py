@@ -74,13 +74,6 @@ def _run_until(
         time.sleep(_LOOP_S)
 
 
-def _run_for(
-    module: SwerveModule, desired: SwerveModuleVelocity, seconds: float
-) -> None:
-    """Command ``desired`` and advance physics in real time for exactly ``seconds``."""
-    _run_until(module, desired, lambda: False, seconds)
-
-
 def _near(
     actual: Callable[[], float], expected: float, tol: float
 ) -> Callable[[], bool]:

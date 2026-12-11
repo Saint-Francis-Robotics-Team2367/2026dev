@@ -35,7 +35,7 @@ requires = [
 # --- Formatting (WPILib/RobotPy standard: Black) ---
 [tool.black]
 target-version = ["py314"]
-# Keep in sync with the version pinned in .github/workflows/lint.yml
+# Keep in sync with the black version pinned in requirements.txt
 
 
 # --- Static type checking (pyright; RobotPy's preferred checker) ---

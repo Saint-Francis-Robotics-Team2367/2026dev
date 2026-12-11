@@ -16,4 +16,4 @@ runs:
         uname -a
         uv venv .venv
         uv pip install -r requirements.txt
-        ./.venv/bin/python -m robotpy sync
+        ./.venv/bin/python -m robotpy sync --no-upgrade-project

@@ -21,12 +21,10 @@ RobotPy ships `py.typed` markers and stubs, so pyright fully resolves `wpilib` /
 
 ## Continuous integration
 
-`.github/workflows/lint.yml` runs on every PR and on pushes to `main`:
-
-- **`black`** job — pure Python, runs on `ubuntu-latest`.
-- **`pyright`** job — runs on **`windows-latest`**. It needs RobotPy installed to resolve types,
-  and RobotPy's Linux wheels require **glibc ≥ 2.41** (Ubuntu 26.04 / Debian 13), newer than the
-  current `ubuntu-latest` (24.04). Windows matches the local dev setup and installs cleanly.
+`.github/workflows/ci.yml` runs on every PR and on pushes to `main`, with three jobs on
+`ubuntu-26.04`: **`black --check`**, **`pyright`** and **`robotpy test`**. Each job installs
+`requirements.txt` through `.github/actions/setup-env`. They need Ubuntu 26.04 because RobotPy's
+Linux wheels require **glibc ≥ 2.41**.
 
 ## VS Code
 

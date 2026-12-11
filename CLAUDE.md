@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 FRC **2027** robot code in **Python / RobotPy**: command-based, 4-module **swerve**, **simulation-first**.
 The 2027 control system is **SystemCore** (not roboRIO), and RobotPy 2027 is **alpha** (`2027.0.0a7`) —
-install with `--pre` and expect APIs to shift. No SystemCore hardware yet, so deploy is deferred and
-everything runs in simulation.
+install with `--pre` and expect APIs to shift. Development is simulation-first; the code also
+deploys to a Pi 5 community SystemCore image ([docs/robot-quickstart.md](docs/robot-quickstart.md)).
 
 ## Environment & commands
 
@@ -25,7 +25,7 @@ Python **3.14** in a repo-root `.venv`. In this shell, prefer calling the venv i
 - **Run one test:** `& .\.venv\Scripts\python.exe -m pytest tests/test_swerve.py::<name> -q` — the
   `test_swerve.py` and `test_swervemodule_sim.py` work under plain pytest. `tests/robot_test.py` needs `robotpy test`.
 - **Type check:** `pyright` (config in `pyproject.toml`, `standard` mode). **Format:** `black .` /
-  `black --check .`. Both are required PR checks (`.github/workflows/lint.yml`).
+  `black --check .`. Both run in CI with `robotpy test` (`.github/workflows/ci.yml`).
 - **Verify a nontrivial change with all three:** `robotpy test` + `pyright` + `black --check .`.
 - Dependencies live in `pyproject.toml` `[tool.robotpy]`; `robotpy sync` refreshes the cached
   robot-side wheels.
