@@ -5,7 +5,7 @@ lifecycle and the wiring can evolve independently.
 """
 
 import commands2
-from commands2.button import CommandNiDsXboxController
+from commands2.button import CommandXboxController
 
 from commands.align import AlignToTag
 from commands.auto import demo_auto
@@ -23,7 +23,7 @@ class RobotContainer:
         # Registered after the drivetrain, so each loop odometry updates first and
         # QuestNav frames are fused into the fresh estimate.
         self.questnav = QuestNavSubsystem(self.drivetrain)
-        self.driver_controller = CommandNiDsXboxController(
+        self.driver_controller = CommandXboxController(
             OIConstants.DRIVER_CONTROLLER_PORT
         )
 

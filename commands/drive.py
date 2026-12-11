@@ -1,7 +1,7 @@
 """Default teleop command: field-relative swerve driving from a controller."""
 
 from commands2 import Command
-from commands2.button import CommandNiDsXboxController
+from commands2.button import CommandXboxController
 from wpimath import apply_deadband
 
 from constants import DriveConstants, OIConstants
@@ -9,7 +9,7 @@ from subsystems.drivetrain import Drivetrain
 
 
 def stick_velocities(
-    controller: CommandNiDsXboxController,
+    controller: CommandXboxController,
 ) -> tuple[float, float, float]:
     """Field-relative (vx m/s, vy m/s, omega rad/s) from the driver's sticks.
 
@@ -31,7 +31,7 @@ class DriveByController(Command):
     """Continuously drives the chassis from the driver's joysticks."""
 
     def __init__(
-        self, drivetrain: Drivetrain, controller: CommandNiDsXboxController
+        self, drivetrain: Drivetrain, controller: CommandXboxController
     ) -> None:
         super().__init__()
         self._drivetrain = drivetrain

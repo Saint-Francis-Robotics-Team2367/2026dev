@@ -22,7 +22,7 @@ the `robotpy` CLI (`robotpy sim` / `deploy` / `test`).
 `RobotContainer` is where the robot is assembled, kept separate from the robot lifecycle:
 
 - constructs the subsystems (currently just `Drivetrain`) and the driver controller
-  (`CommandNiDsXboxController`),
+  (`CommandXboxController`),
 - sets the drivetrain's **default command** to `DriveByController` (so teleop drives by
   default), and
 - `configure_bindings()` binds buttons to commands: holding **A** runs `AlignToTag`.

@@ -33,9 +33,11 @@ everything is top-level: `wpimath.SwerveDrive4Kinematics`, `wpimath.Translation2
 | `kinematics.toSwerveModuleStates(...)` | `kinematics.to_swerve_module_velocities(...)` |
 | `SwerveModuleState.optimize(...)` (in place) | `SwerveModuleVelocity.optimize(currentAngle)` (returns a new one) |
 
-**Controllers were renamed** for the new Driver Station: `wpilib.XboxController` →
-`wpilib.NiDsXboxController` (likewise PS4/PS5/Stadia), and `commands2.button.CommandXboxController`
-→ `commands2.button.CommandNiDsXboxController`.
+**Controllers:** keep `wpilib.XboxController` and `commands2.button.CommandXboxController` (or the
+generic `Gamepad`): in 2027 they read the layout the new FIRST Driver Station sends (left X/Y axes
+0-1, right X/Y 2-3, triggers 4-5; buttons numbered from 0, D-pad as buttons 11-14).
+`NiDsXboxController` (likewise PS4/PS5/Stadia) keeps the legacy NI Driver Station layout, where
+right X is axis 4; WPILib only guarantees it "through the official NI DS".
 
 **Launching changed:** `wpilib.run(...)` is removed. The robot is launched by the `robotpy` CLI
 (`robotpy sim` / `deploy` / `test`), or `wpilib.RobotBase.main(RobotClass)`.

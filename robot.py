@@ -5,6 +5,7 @@ Run the headless smoke tests with:      robotpy test
 """
 
 import commands2
+import hal
 import wpilib
 
 from commands.debug import SpinAllMotors
@@ -29,6 +30,9 @@ class MyRobot(commands2.TimedCommandRobot):
         self._auto_command: commands2.Command | None = None
         self._spin_command: commands2.Command | None = None
         self._last_ds_state: tuple | None = None
+        self._last_blocker: str | None = None
+        self._blocker_check = wpilib.Timer()
+        self._blocker_check.start()
         log("[robot] code started")
 
     def robot_periodic(self) -> None:
@@ -42,10 +46,39 @@ class MyRobot(commands2.TimedCommandRobot):
         if state != self._last_ds_state:
             self._last_ds_state = state
             attached, enabled, mode, opmode = state
-            log(
+            line = (
                 f"[robot] DS attached={attached} enabled={enabled} "
                 f"mode={mode} opmode={opmode!r}"
             )
+            log(line)
+
+        if self._blocker_check.advance_if_elapsed(1.0):
+            self._report_drive_blocker()
+
+    def _report_drive_blocker(self) -> None:
+        """Say on the console why teleop can't drive. Logged on change.
+
+        Phoenix only drives while a Driver Station has enabled the robot: the
+        official Driver Station, or the Fether iPhone app acting as one.
+        """
+        missing = self.container.drivetrain.missing_devices()
+        if not wpilib.DriverStationBackend.is_ds_attached():
+            blocker = "no Driver Station: connect the official one, or Fether"
+        elif not wpilib.DriverStationBackend.is_enabled():
+            blocker = "robot disabled: Enable on the Driver Station"
+        elif wpilib.DriverStationBackend.get_robot_mode() != hal.RobotMode.TELEOPERATED:
+            blocker = "not in Teleop: pick Teleop (sticks only drive in Teleop)"
+        elif missing:
+            blocker = (
+                f"{len(missing)} CAN device(s) not answering: {', '.join(missing)}. "
+                "Is can_s0 switched to classic?"
+            )
+        else:
+            blocker = ""
+        if blocker != self._last_blocker:
+            self._last_blocker = blocker
+            text = f"[drive] {blocker}" if blocker else "[drive] ready: sticks drive"
+            log(text)
 
     def driver_station_connected(self) -> None:
         log("[robot] driver station connected")

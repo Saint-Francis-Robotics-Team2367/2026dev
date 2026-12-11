@@ -15,7 +15,7 @@ import math
 import robotpy_fields
 import telemetry
 from commands2 import Command
-from commands2.button import CommandNiDsXboxController
+from commands2.button import CommandXboxController
 from robotpy_fields import FieldId
 from wpimath import PIDController, Pose2d, Rotation2d, Transform2d
 
@@ -55,7 +55,7 @@ class AlignToTag(Command):
         self,
         drivetrain: Drivetrain,
         questnav: QuestNavSubsystem,
-        controller: CommandNiDsXboxController,
+        controller: CommandXboxController,
         tag_id: int = AC.TARGET_TAG_ID,
     ) -> None:
         super().__init__()

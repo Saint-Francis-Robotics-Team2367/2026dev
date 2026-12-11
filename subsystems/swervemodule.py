@@ -120,6 +120,15 @@ class SwerveModule:
 
     # --- Interface used by Drivetrain / kinematics (units: m, m/s, rad) ---
 
+    def missing_devices(self) -> list[str]:
+        """Names of this module's CAN devices that aren't answering, e.g. ``FL drive``."""
+        devices = (
+            ("drive", self._drive),
+            ("steer", self._steer),
+            ("encoder", self._encoder),
+        )
+        return [f"{self.name} {role}" for role, d in devices if not d.is_connected]
+
     def get_state(self) -> SwerveModuleVelocity:
         """Current wheel velocity + angle (for forward kinematics / logging)."""
         BaseStatusSignal.refresh_all(self._signals)
