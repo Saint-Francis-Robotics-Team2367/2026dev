@@ -16,7 +16,6 @@ import argparse
 import enum
 import json
 import math
-import re
 from datetime import datetime
 from pathlib import Path
 
