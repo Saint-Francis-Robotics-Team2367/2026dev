@@ -45,8 +45,11 @@ against the installed stubs** (`.venv/Lib/site-packages/**/*.pyi`), not older do
   `teleop_init`, `simulation_periodic`. A camelCase override still type-checks but **never runs**.
   SmartDashboard is gone — `telemetry.log(...)` instead. Don't name a module `telemetry.py` (collides
   with RobotPy's `telemetry` package).
-- **Controllers renamed** for the new Driver Station: `XboxController` → `NiDsXboxController`;
-  `commands2.button.CommandXboxController` → `CommandNiDsXboxController`.
+- **Controllers for the new Driver Station:** use `XboxController` / `commands2.button.CommandXboxController`
+  (and `Gamepad`). They read the layout the new FIRST Driver Station (and the Fether app) sends:
+  axes left X/Y 0-1, right X/Y 2-3, triggers 4-5; buttons 0-based, D-pad as buttons 11-14.
+  `NiDsXboxController` / `CommandNiDsXboxController` are the legacy NI Driver Station layout
+  (right X on axis 4): with the new Driver Station the right stick reads the wrong axes.
 - **`robotInit` and `wpilib.run` were REMOVED.** Do robot setup in the **constructor**
   (`def __init__(self): super().__init__(); ...`). Launch via the `robotpy` CLI. Using `robotInit`
   silently no-ops (symptom: `AttributeError: no attribute 'container'` in `autonomous_init`).

@@ -63,7 +63,8 @@ deployed.
 5. **Disable** when done. Leave Utility and re-enter it to rerun.
 
 Teleop drives from an Xbox controller on Driver Station port 0; hold A to align to the target tag.
-The robot code has no Fether-specific code: the Fether iPhone app, acting as the Driver Station, will
-feed the same port 0 (Driver Station joystick data is not implemented in the app yet). If it won't
+The robot code has no Fether-specific code: the Fether iPhone app, acting as the Driver Station,
+appears as an Xbox controller on the same port 0 (close the official Driver Station first; the robot
+listens to one at a time). If it won't
 drive, the log shows one `[drive]` line saying why. Drive speed is capped at 1 m/s and a quarter turn
 per second (`DriveConstants`) until module directions are checked on the floor.

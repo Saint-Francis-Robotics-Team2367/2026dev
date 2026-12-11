@@ -9,7 +9,7 @@ import math
 
 import commands2
 import pytest
-from wpilib.simulation import DriverStationSim, NiDsXboxControllerSim
+from wpilib.simulation import DriverStationSim, XboxControllerSim
 from wpimath import Pose2d, Rotation2d
 
 import commands.align as align
@@ -170,7 +170,7 @@ def test_holding_a_schedules_align_and_release_cancels() -> None:
 
     scheduler = commands2.CommandScheduler.get_instance()
     container = RobotContainer()
-    pad = NiDsXboxControllerSim(OIConstants.DRIVER_CONTROLLER_PORT)
+    pad = XboxControllerSim(OIConstants.DRIVER_CONTROLLER_PORT)
     try:
         DriverStationSim.set_enabled(True)
         pad.set_a_button(True)
