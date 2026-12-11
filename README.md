@@ -149,8 +149,8 @@ See [docs/architecture.md](docs/architecture.md) for how these fit together.
 - [ ] When SystemCore arrives: reflash devices to 26.70 firmware, switch `bench/requirements.txt`
       to `phoenix6==26.70.0a2`, re-run `module_test.py`.
 - [ ] Heading is integrated in sim (no gyro wired) — use the SystemCore onboard IMU on real hardware.
-- [ ] Deploy is deferred (sim-only, no SystemCore hardware yet). Set the team number and validate a
-      real deploy when hardware arrives.
+- [ ] Deploy works on the Pi 5 community SystemCore image ([docs/robot-quickstart.md](docs/robot-quickstart.md)).
+      Validate it on an official SystemCore when one arrives.
 - [ ] Bump the pinned alpha versions as betas/RCs land.
 
 ## Documentation

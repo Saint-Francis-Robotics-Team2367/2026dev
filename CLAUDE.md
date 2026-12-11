@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 FRC **2027** robot code in **Python / RobotPy**: command-based, 4-module **swerve**, **simulation-first**.
 The 2027 control system is **SystemCore** (not roboRIO), and RobotPy 2027 is **alpha** (`2027.0.0a7`) —
-install with `--pre` and expect APIs to shift. No SystemCore hardware yet, so deploy is deferred and
-everything runs in simulation.
+install with `--pre` and expect APIs to shift. Development is simulation-first; the code also
+deploys to a Pi 5 community SystemCore image ([docs/robot-quickstart.md](docs/robot-quickstart.md)).
 
 ## Environment & commands
 
